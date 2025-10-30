@@ -1,0 +1,43 @@
+analytics.html
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-lg p-4">
+    <h2 class="text-center text-primary mb-4">Delivery Partner Analytics</h2>
+
+    {% if data and data|length > 0 %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle text-center">
+        <thead class="table-primary">
+          <tr>
+            <th>Partner Name</th>
+            <th>Total Deliveries</th>
+            <th>Average Delivery Hours</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in data %}
+          <tr>
+            <td class="fw-semibold">{{ d.partner }}</td>
+            <td>{{ d.total_deliveries }}</td>
+            <td>
+              {% if d.avg_hours %}
+                {{ "%.2f"|format(d.avg_hours) }} hrs
+              {% else %}
+                <span class="badge bg-secondary">N/A</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center mt-3">
+      No analytics data available yet. Add some deliveries first.
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+

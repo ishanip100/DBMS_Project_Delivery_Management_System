@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-lg p-4" style="max-width: 600px; margin: auto;">
+    <h2 class="text-center text-primary mb-4">Add Customer</h2>
+    <form method="POST">
+      <div class="mb-3">
+        <label for="name" class="form-label fw-semibold">Name</label>
+        <input type="text" class="form-control" id="name" name="name" placeholder="Enter customer's name" required>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">Email</label>
+        <input type="email" class="form-control" id="email" name="email" placeholder="Enter email address" required>
+      </div>
+      <div class="mb-3">
+        <label for="phone" class="form-label fw-semibold">Phone</label>
+        <input type="text" class="form-control" id="phone" name="phone" placeholder="Enter phone number" required>
+      </div>
+      <div class="text-center">
+        <button type="submit" class="btn btn-primary px-4">Add Customer</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

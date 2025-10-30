@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-lg p-4" style="max-width: 600px; margin: auto;">
+    <h2 class="text-center text-primary mb-4">Add Delivery Partner</h2>
+    <form method="POST">
+      
+      <!-- Partner Name -->
+      <div class="mb-3">
+        <label for="name" class="form-label fw-semibold">Partner Name</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="name" 
+          name="name" 
+          placeholder="Enter partner's name" 
+          required
+        >
+      </div>
+
+      <!-- Phone -->
+      <div class="mb-3">
+        <label for="phone" class="form-label fw-semibold">Phone</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="phone" 
+          name="phone" 
+          placeholder="Enter phone number" 
+          required
+        >
+      </div>
+
+      <!-- Vehicle Number -->
+      <div class="mb-3">
+        <label for="vehicle_no" class="form-label fw-semibold">Vehicle Number</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          id="vehicle_no" 
+          name="vehicle_no" 
+          placeholder="Enter vehicle number" 
+          required
+        >
+      </div>
+
+      <!-- Rating -->
+      <div class="mb-3">
+        <label for="rating" class="form-label fw-semibold">Rating</label>
+        <input 
+          type="number" 
+          step="0.1" 
+          class="form-control" 
+          id="rating" 
+          name="rating" 
+          placeholder="Enter rating (1–5)"
+        >
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-center">
+        <button type="submit" class="btn btn-primary px-4">Add Partner</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

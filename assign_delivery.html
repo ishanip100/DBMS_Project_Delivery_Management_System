@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-lg p-4" style="max-width: 600px; margin: auto;">
+    <h2 class="text-center text-primary mb-4">Assign Delivery</h2>
+    <form method="POST">
+
+      <!-- Select Package -->
+      <div class="mb-3">
+        <label for="package_id" class="form-label fw-semibold">Select Package</label>
+        <select 
+          class="form-select" 
+          id="package_id" 
+          name="package_id" 
+          required
+        >
+          {% for p in packages %}
+          <option value="{{ p.package_id }}">
+            Package {{ p.package_id }} — {{ p.source }} → {{ p.destination }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Select Partner -->
+      <div class="mb-3">
+        <label for="partner_id" class="form-label fw-semibold">Select Partner</label>
+        <select 
+          class="form-select" 
+          id="partner_id" 
+          name="partner_id" 
+          required
+        >
+          {% for p in partners %}
+          <option value="{{ p.partner_id }}">{{ p.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Select Route -->
+      <!-- Select Route -->
+<div class="mb-3">
+  <label for="route_id" class="form-label fw-semibold">Select Route</label>
+  <select 
+    class="form-select" 
+    id="route_id" 
+    name="route_id" 
+    required
+  >
+    {% for r in routes %}
+      <option value="{{ r.route_id }}">{{ r.source }} → {{ r.destination }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+
+      <!-- Submit Button -->
+      <div class="text-center">
+        <button type="submit" class="btn btn-primary px-4">Assign Delivery</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
